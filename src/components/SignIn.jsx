@@ -1,6 +1,8 @@
 import React, { use } from 'react';
 import { AuthContext } from '../context/AuthContext';
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 const SignIn = () => {
 
     const {signInUser} = use(AuthContext);
@@ -23,7 +25,7 @@ const SignIn = () => {
 
         }
         //update last sign in to the database
-        fetch('http://localhost:3000/users',{
+        fetch(`${API_URL}/users`,{
             method: 'PATCH',
             headers:{
                 'content-type': 'application/json'

@@ -1,6 +1,9 @@
 import React from 'react';
 import { useLoaderData } from 'react-router';
 import Swal from 'sweetalert2';
+ 
+
+const API_URL = import.meta.env.VITE_API_URL;
 
 const UpdateCoffee = () => {
     const { _id, name, quantity, price, taste, category, details, photo } = useLoaderData();
@@ -14,7 +17,7 @@ const UpdateCoffee = () => {
 
 
         // send updated coffee to the db
-        fetch(`http://localhost:3000/coffees/${_id}`, {
+        fetch(`${API_URL}/coffees/${_id}`, {
             method: 'PUT',
             headers: {
                 'content-type': 'application/json'

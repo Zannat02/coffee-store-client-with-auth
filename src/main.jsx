@@ -13,7 +13,9 @@ import SignIn from './components/SignIn.jsx';
 import SignUp from './components/SignUp.jsx';
 import AuthProvider from './context/AuthProvider.jsx';
 import Users from './components/Users.jsx';
+ 
 
+const API_URL = import.meta.env.VITE_API_URL;
 
 const router = createBrowserRouter([
   {
@@ -22,7 +24,7 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
-        loader: () => fetch('http://localhost:3000/coffees'),
+        loader: () => fetch(`${API_URL}/coffees`),
         Component: Home
       },
       {
@@ -32,12 +34,12 @@ const router = createBrowserRouter([
       {
         path: 'coffee/:id',
         loader: ({ params }) =>
-          fetch(`http://localhost:3000/coffees/${params.id}`),
+          fetch(`${API_URL}/coffees/${params.id}`),
         Component: CoffeeDetails
       },
       {
         path: 'updateCoffee/:id',
-        loader: ({params}) => fetch(`http://localhost:3000/coffees/${params.id}`),
+        loader: ({params}) => fetch(`${API_URL}/coffees/${params.id}`),
         Component: UpdateCoffee
       },
       {
@@ -50,7 +52,7 @@ const router = createBrowserRouter([
       },
       {
         path:'users',
-        loader: () => fetch('http://localhost:3000/users'),
+        loader: () => fetch(`${API_URL}/users`),
         Component:Users
       }
     ]

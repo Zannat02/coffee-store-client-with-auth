@@ -1,6 +1,9 @@
 import React from 'react';
 import Swal from 'sweetalert2';
 
+
+const API_URL = import.meta.env.VITE_API_URL;
+
 const AddCoffee = () => {
 
     const handleAddCoffee = e => {
@@ -11,7 +14,7 @@ const AddCoffee = () => {
         console.log(newCoffee);
 
         // send coffee data to the db
-        fetch('http://localhost:3000/coffees', {
+        fetch(`${API_URL}/coffees`, {
             method: 'POST',
             headers: {
                 'content-type': 'application/json'

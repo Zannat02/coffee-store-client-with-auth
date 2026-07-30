@@ -2,6 +2,9 @@ import React, { use } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import Swal from 'sweetalert2';
 
+
+const API_URL = import.meta.env.VITE_API_URL;
+
 const SignUp = () => {
 
 
@@ -33,7 +36,7 @@ const SignUp = () => {
               
 
                 //save profile info in the db
-                fetch('http://localhost:3000/users', {
+                fetch(`${API_URL}/users`, {
                     method: 'POST',
                     headers: {
                         'content-type': 'application/json'

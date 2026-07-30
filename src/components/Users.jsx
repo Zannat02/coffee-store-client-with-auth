@@ -2,6 +2,9 @@ import React, { useState } from 'react';
 import { useLoaderData } from 'react-router';
 import Swal from 'sweetalert2';
 
+
+const API_URL = import.meta.env.VITE_API_URL;
+
 const Users = () => {
     const initialUser = useLoaderData();
     const [users, setUsers] = useState(initialUser);
@@ -18,7 +21,7 @@ const Users = () => {
         }).then((result) => {
             if (result.isConfirmed) {
 
-                fetch(`http://localhost:3000/users/${id}`, {
+                fetch(`${API_URL}/users/${id}`, {
                     method: 'DELETE'
                 })
                     .then(res => res.json())

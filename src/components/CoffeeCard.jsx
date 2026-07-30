@@ -2,6 +2,9 @@ import React from 'react';
 import { Link } from 'react-router';
 import Swal from 'sweetalert2';
 
+
+const API_URL = import.meta.env.VITE_API_URL;
+
 const CoffeeCard = ({ coffee, coffees, setCoffees }) => {
 
     const { _id, name, price, quantity, photo } = coffee;
@@ -23,12 +26,12 @@ const CoffeeCard = ({ coffee, coffees, setCoffees }) => {
 
                 // start deleting the coffee
 
-                fetch(`http://localhost:3000/coffees/${_id}`, {
+                fetch(`${API_URL}/coffees/${_id}`, {
                     method: 'DELETE'
                 })
                     .then(res => res.json())
                     .then(data => {
-                        if (data.deletedCount) {
+                        if (data.deletedCount) {   
 
                             Swal.fire({
                                 title: "Deleted!",
