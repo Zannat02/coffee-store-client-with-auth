@@ -2,8 +2,10 @@
 
 A full-stack coffee shop web application where users can browse, add, update, and manage coffee products, along with user authentication and a fully responsive, coffee-themed UI.
 
-**Live Site:** _[coffee-store-client-with-auth.vercel.app]_
-**Server API:** _[coffee-store-server-iota-topaz.vercel.app]_
+**Live Site:** _[https://coffee-store-client-with-auth.vercel.app/]_
+
+**Server API:** _[https://coffee-store-server-iota-topaz.vercel.app/]_
+
 **GitHub Repository:** _[https://github.com/Zannat02/coffee-store-server]_
 
 ---
