@@ -19,6 +19,8 @@ import {
   QueryClientProvider,
 } from '@tanstack/react-query'
 import Users2 from './components/Users2.jsx';
+import About from './components/about/About.jsx';
+import Contact from './components/contact/Contact.jsx';
 
 
 const API_URL = import.meta.env.VITE_API_URL;
@@ -32,6 +34,14 @@ const router = createBrowserRouter([
         index: true,
         loader: () => fetch(`${API_URL}/coffees`),
         Component: Home
+      },
+      {
+        path:'about',
+        Component: About
+      },
+      {
+        path:'contact',
+        Component:Contact
       },
       {
         path: 'addCoffee',

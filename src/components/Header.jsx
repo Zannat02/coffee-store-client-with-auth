@@ -13,12 +13,17 @@ const Header = () => {
             .catch(err => console.log(err));
     }
 
+    const navLinkClass = ({ isActive }) =>
+        isActive
+            ? "border-b-2 border-white pb-1"
+            : "";
+
     const navLinks = <>
-        <li><NavLink to="/">Home</NavLink></li>
-        <li><NavLink to="/about">About</NavLink></li>
-        <li><NavLink to="/contact">Contact</NavLink></li>
-        {user && <li><NavLink to="/addCoffee">Add Coffee</NavLink></li>}
-        {user && <li><NavLink to="/users">Users</NavLink></li>}
+        <li><NavLink to="/" className={navLinkClass} end>Home</NavLink></li>
+        <li><NavLink to="/about" className={navLinkClass}>About</NavLink></li>
+        <li><NavLink to="/contact" className={navLinkClass}>Contact</NavLink></li>
+        {user && <li><NavLink to="/addCoffee" className={navLinkClass}>Add Coffee</NavLink></li>}
+        {user && <li><NavLink to="/users" className={navLinkClass}>Users</NavLink></li>}
     </>
 
     return (
@@ -46,14 +51,14 @@ const Header = () => {
                 </Link>
             </div>
 
-            {/* center: desktop menu */}
+           
             <div className="navbar-center hidden lg:flex">
                 <ul className="menu menu-horizontal px-1 font-rancho text-lg gap-3 text-white">
                     {navLinks}
                 </ul>
             </div>
 
-            {/* right: auth section */}
+            
             <div className="navbar-end gap-2 sm:gap-3">
                 {
                     user ? (
